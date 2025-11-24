@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма повідомлення</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h2>Напишіть повідомлення</h2>
+
+<form method="POST" action="/message">
+    <label>Ім'я:</label><br>
+    <input type="text" name="username" required><br><br>
+
+    <label>Повідомлення:</label><br>
+    <textarea name="message" required></textarea><br><br>
+
+    <button type="submit">Надіслати</button>
+</form>
+
+<h3>Усі повідомлення:</h3>
+<ul>
+    {% for msg in messages %}
+        <li><strong>{{ msg.username }}:</strong> {{ msg.message }} <em>({{ msg.date }})</em></li>
+    {% endfor %}
+</ul>
+
+<a href="/">Назад</a>
+</body>
+</html>
+
